@@ -1,0 +1,18 @@
+{
+  "name": "@totto2727/effect-ui-example-basic",
+  "private": true,
+  "type": "module",
+  "imports": {
+    "#built-server": "./dist/server/index.js"
+  },
+  "scripts": {
+    "build": "vp build",
+    "test:e2e": "playwright test"
+  },
+  "dependencies": {
+    "effect": "^4.2.0"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.64.0"
+  }
+}

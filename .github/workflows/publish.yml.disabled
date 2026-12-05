@@ -9,8 +9,13 @@ on:
   push:
     branches: [main]
 
+concurrency:
+  group: npm-publish
+  cancel-in-progress: false
+
 jobs:
   publish:
+    if: github.repository == 'totto2727-org/effect-ui-plugins'
     runs-on: ubuntu-latest
     timeout-minutes: 15
     permissions:
@@ -18,12 +23,20 @@ jobs:
       id-token: write
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
       - uses: totto2727-org/monorepo/.github/actions/setup-nix@main
+        with:
+          dev-shell: ci
       - uses: totto2727-org/monorepo/.github/actions/setup-typescript@main
-      - name: Build npm artifact
+      - name: Build npm artifacts
         run: |
-          eval "$(nix print-dev-env "$GITHUB_WORKSPACE#default")"
-          vp pack
+          eval "$(nix print-dev-env "$GITHUB_WORKSPACE#ci")"
+          vp run --filter @totto2727/effect-ui-alchemy --filter @totto2727/effect-ui-markdown build
       - uses: totto2727-org/monorepo/.github/actions/publish-npm@main
         with:
+          dev-shell: ci
           working-directory: .
+          filters: |
+            @totto2727/effect-ui-alchemy
+            @totto2727/effect-ui-markdown
