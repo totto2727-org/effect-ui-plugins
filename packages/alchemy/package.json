@@ -13,20 +13,16 @@
   ],
   "type": "module",
   "exports": {
-    ".": "./src/effect-ui-alchemy.ts",
-    "./config": "./src/config.ts"
+    ".": {
+      "types": "./dist/effect-ui-alchemy.d.mts",
+      "default": "./dist/effect-ui-alchemy.mjs"
+    },
+    "./config": {
+      "types": "./dist/config.d.mts",
+      "default": "./dist/config.mjs"
+    }
   },
   "publishConfig": {
-    "exports": {
-      ".": {
-        "types": "./dist/effect-ui-alchemy.d.mts",
-        "default": "./dist/effect-ui-alchemy.mjs"
-      },
-      "./config": {
-        "types": "./dist/config.d.mts",
-        "default": "./dist/config.mjs"
-      }
-    },
     "access": "public"
   },
   "scripts": {

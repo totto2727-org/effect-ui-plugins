@@ -13,20 +13,16 @@
   ],
   "type": "module",
   "exports": {
-    ".": "./src/markdown.ts",
-    "./vite": "./src/vite.ts"
+    ".": {
+      "types": "./dist/markdown.d.mts",
+      "default": "./dist/markdown.mjs"
+    },
+    "./vite": {
+      "types": "./dist/vite.d.mts",
+      "default": "./dist/vite.mjs"
+    }
   },
   "publishConfig": {
-    "exports": {
-      ".": {
-        "types": "./dist/markdown.d.mts",
-        "default": "./dist/markdown.mjs"
-      },
-      "./vite": {
-        "types": "./dist/vite.d.mts",
-        "default": "./dist/vite.mjs"
-      }
-    },
     "access": "public"
   },
   "scripts": {

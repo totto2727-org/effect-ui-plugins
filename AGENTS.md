@@ -16,7 +16,7 @@ Write documentation in English and keep one sentence per line.
 Only `@totto2727/effect-ui-alchemy` and `@totto2727/effect-ui-markdown` are release targets.
 Keep the repository root and examples private.
 Keep the publish workflow disabled until the package owner has established both npm packages and configured Trusted Publishing for `totto2727-org/effect-ui-plugins` with workflow filename `publish.yml`.
-If npm requires an initial authenticated publication, the package owner must perform it.
+If npm requires an initial authenticated publication, the package owner must perform it using the built and verified tarballs, not an unbuilt checkout.
 Use the shared `publish-npm` action and do not use long-lived tokens in GitHub Actions.
-Once both publishers are configured, enable `publish.yml` in a reviewed pull request.
-Publish only from `main`, after the repository's required `check` has passed; do not add tags or release events as alternate triggers.
+Verify that the `check` job is required for pull requests to `main` before enabling `publish.yml` in a reviewed pull request.
+Publish only from `main`; do not add tags or release events as alternate triggers.
