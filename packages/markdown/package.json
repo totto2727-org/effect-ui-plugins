@@ -1,0 +1,34 @@
+{
+  "name": "@totto2727/effect-ui-markdown",
+  "version": "0.1.0",
+  "description": "Typed Markdown collections with route and heading indexes for Effect UI",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/totto2727-org/effect-ui-plugins.git",
+    "directory": "packages/markdown"
+  },
+  "files": [
+    "dist"
+  ],
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./dist/markdown.d.mts",
+      "default": "./dist/markdown.mjs"
+    },
+    "./vite": {
+      "types": "./dist/vite.d.mts",
+      "default": "./dist/vite.mjs"
+    }
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "build": "vp pack src/markdown.ts src/vite.ts --dts"
+  },
+  "peerDependencies": {
+    "effect": "^4.2.0"
+  }
+}

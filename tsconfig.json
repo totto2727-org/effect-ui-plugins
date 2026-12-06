@@ -2,9 +2,13 @@
   "extends": ["@tsconfig/strictest/tsconfig.json", "@tsconfig/node-ts/tsconfig.json"],
   "compilerOptions": {
     "target": "ESNext",
-    "module": "NodeNext",
+    "module": "preserve",
+    "moduleResolution": "bundler",
     "noEmit": true,
+    "jsx": "react-jsx",
+    "jsxImportSource": "effect/ui",
+    "allowImportingTsExtensions": true,
     "types": ["node"]
   },
-  "include": ["*.ts", "*.tsx", "src/**/*.ts", "src/**/*.tsx"]
+  "include": ["packages/*/src", "examples", "vite.config.ts"]
 }

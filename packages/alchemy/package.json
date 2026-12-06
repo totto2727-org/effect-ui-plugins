@@ -1,0 +1,36 @@
+{
+  "name": "@totto2727/effect-ui-alchemy",
+  "version": "0.1.0",
+  "description": "Effect UI server rendering and static assets on Alchemy Cloudflare Workers",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/totto2727-org/effect-ui-plugins.git",
+    "directory": "packages/alchemy"
+  },
+  "files": [
+    "dist"
+  ],
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./dist/effect-ui-alchemy.d.mts",
+      "default": "./dist/effect-ui-alchemy.mjs"
+    },
+    "./config": {
+      "types": "./dist/config.d.mts",
+      "default": "./dist/config.mjs"
+    }
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "build": "vp pack src/effect-ui-alchemy.ts src/config.ts --dts"
+  },
+  "peerDependencies": {
+    "@alchemy.run/cloudflare": "2.0.0-beta.85 || 2.0.0-beta.88",
+    "alchemy": "2.0.0-beta.85 || 2.0.0-beta.88",
+    "effect": "^4.2.0"
+  }
+}
