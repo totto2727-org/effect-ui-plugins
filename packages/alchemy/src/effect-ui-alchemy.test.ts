@@ -1,12 +1,12 @@
 import type { WorkerShape } from '@alchemy.run/cloudflare/Workers'
 import { WorkerEnvironment } from '@alchemy.run/cloudflare/Workers/WorkerRuntime'
+import { describe, expect, expectTypeOf, test } from '@effect/vitest'
 import { fetchAsset, htmlResponse } from '@totto2727/effect-ui-alchemy'
 import { workerConfig } from '@totto2727/effect-ui-alchemy/config'
 import { Effect, Schema } from 'effect'
 import { HttpEffect, HttpServerRequest } from 'effect/http'
 // oxlint-disable-next-line rules/no-effect-subpath-import -- HtmlServer is exported by effect/ui/html, not effect/ui.
 import { Html, HtmlServer } from 'effect/ui/html'
-import { describe, expect, expectTypeOf, test } from 'vite-plus/test'
 
 const Page = Html.component({
   name: 'Page',
